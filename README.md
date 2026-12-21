@@ -74,3 +74,9 @@ The data is in `owed/owed.db` below `~/.local/share`, or below
 
 Run `meson compile -C build owed-pot`, create `po/<language>.po` from
 `po/owed.pot`, and add the language to `po/LINGUAS`.
+
+## Credits
+
+Owed was developed with the help of [Claude](https://claude.ai), an AI
+assistant by [Anthropic](https://www.anthropic.com): from the first version and
+the Flatpak packaging to the reminders, the export and import, and the app icon.
