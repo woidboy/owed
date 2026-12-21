@@ -1,0 +1,441 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the owed package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: owed\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 21:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: data/owed.desktop.in.in:4 data/owed.metainfo.xml.in.in:6
+#: src/application.py:176 src/window.py:122 src/window.py:198 src/window.py:257
+msgid "Owed"
+msgstr ""
+
+#: data/owed.desktop.in.in:5 data/owed.metainfo.xml.in.in:7
+#: src/application.py:179
+msgid "Keep track of what you lend and borrow"
+msgstr ""
+
+#. Translators: search terms, keep the final semicolon
+#: data/owed.desktop.in.in:7
+msgid "debt;loan;lend;borrow;money;reminder;"
+msgstr ""
+
+#: data/owed.metainfo.xml.in.in:12
+msgid ""
+"Owed remembers the items and money you have lent to others or borrowed from "
+"them, and reminds you when something has not been given back."
+msgstr ""
+
+#: data/owed.metainfo.xml.in.in:14
+msgid "Track both items and money, in several currencies"
+msgstr ""
+
+#: data/owed.metainfo.xml.in.in:15
+msgid "Set a date and get a notification"
+msgstr ""
+
+#: data/owed.metainfo.xml.in.in:16
+msgid "Look up what was settled in the history"
+msgstr ""
+
+#: data/owed.metainfo.xml.in.in:17
+msgid "Export everything to a file and import it again"
+msgstr ""
+
+#: src/application.py:104
+msgid "Remind Me Tomorrow"
+msgstr ""
+
+#: src/application.py:162
+msgid "Reminders only arrive while Owed is running"
+msgstr ""
+
+#: src/background.py:82
+msgid "Remind you about things to give back"
+msgstr ""
+
+#: src/entry_dialog.py:50 src/window.py:206
+msgid "New Entry"
+msgstr ""
+
+#: src/entry_dialog.py:50
+msgid "Edit Entry"
+msgstr ""
+
+#: src/entry_dialog.py:55 src/window.py:454
+msgid "_Cancel"
+msgstr ""
+
+#: src/entry_dialog.py:59
+msgid "_Add"
+msgstr ""
+
+#: src/entry_dialog.py:59
+msgid "_Save"
+msgstr ""
+
+#: src/entry_dialog.py:88 src/window.py:178
+msgid "They Owe Me"
+msgstr ""
+
+#: src/entry_dialog.py:88
+msgid "I Owe Them"
+msgstr ""
+
+#: src/entry_dialog.py:92 src/entry_dialog.py:270
+msgid "Item"
+msgstr ""
+
+#: src/entry_dialog.py:92
+msgid "Money"
+msgstr ""
+
+#: src/entry_dialog.py:105
+msgid "Person"
+msgstr ""
+
+#: src/entry_dialog.py:116
+msgid "Amount"
+msgstr ""
+
+#: src/entry_dialog.py:133
+msgid "Currency"
+msgstr ""
+
+#: src/entry_dialog.py:150
+msgid "Choose a Person"
+msgstr ""
+
+#: src/entry_dialog.py:205
+msgid "Remind Me"
+msgstr ""
+
+#: src/entry_dialog.py:207
+msgid "On the Day"
+msgstr ""
+
+#: src/entry_dialog.py:207
+msgid "1 Day Before"
+msgstr ""
+
+#: src/entry_dialog.py:207
+msgid "3 Days Before"
+msgstr ""
+
+#: src/entry_dialog.py:208
+msgid "1 Week Before"
+msgstr ""
+
+#: src/entry_dialog.py:208 src/preferences.py:41
+msgid "Never"
+msgstr ""
+
+#: src/entry_dialog.py:218
+msgid "_Delete Entry"
+msgstr ""
+
+#: src/entry_dialog.py:270
+msgid "What For (Optional)"
+msgstr ""
+
+#: src/entry_dialog.py:283
+msgid "Pay Back By"
+msgstr ""
+
+#: src/entry_dialog.py:283
+msgid "Return By"
+msgstr ""
+
+#: src/entry_dialog.py:285
+msgid "No date"
+msgstr ""
+
+#: src/entry_dialog.py:321
+msgid "Discard Changes?"
+msgstr ""
+
+#: src/entry_dialog.py:322
+msgid "What you have entered will be lost."
+msgstr ""
+
+#: src/entry_dialog.py:326
+msgid "_Keep Editing"
+msgstr ""
+
+#: src/entry_dialog.py:327
+msgid "_Discard"
+msgstr ""
+
+#: src/preferences.py:11
+msgid "Preferences"
+msgstr ""
+
+#: src/preferences.py:13
+msgid "Reminders"
+msgstr ""
+
+#: src/preferences.py:16
+msgid "Remind in Background"
+msgstr ""
+
+#: src/preferences.py:17
+msgid ""
+"Keep running when closed and start at login, so that reminders arrive on time"
+msgstr ""
+
+#: src/preferences.py:25
+msgid "Time of Day"
+msgstr ""
+
+#: src/preferences.py:39
+msgid "Repeat When Overdue"
+msgstr ""
+
+#: src/preferences.py:41
+msgid "Every Day"
+msgstr ""
+
+#: src/preferences.py:41
+msgid "Every Week"
+msgstr ""
+
+#. Translators: a date such as "19 Dec 2026", see the strftime manual
+#: src/texts.py:13
+msgid "%-d %b %Y"
+msgstr ""
+
+#: src/texts.py:19
+msgid "Due today"
+msgstr ""
+
+#: src/texts.py:21
+msgid "Due tomorrow"
+msgstr ""
+
+#: src/texts.py:24
+#, python-format
+msgid "%d day overdue"
+msgid_plural "%d days overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/texts.py:27
+#, python-format
+msgid "Due in %d day"
+msgid_plural "Due in %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/texts.py:28
+#, python-format
+msgid "Due %s"
+msgstr ""
+
+#. Translators: notification title, %s is a person
+#: src/texts.py:44
+#, python-format
+msgid "%s owes you"
+msgstr ""
+
+#: src/texts.py:45
+#, python-format
+msgid "You owe %s"
+msgstr ""
+
+#: src/texts.py:53
+msgid "Paid Back"
+msgstr ""
+
+#: src/texts.py:53
+msgid "Returned"
+msgstr ""
+
+#. Translators: %s is a date
+#: src/window.py:39
+#, python-format
+msgid "Settled %s"
+msgstr ""
+
+#: src/window.py:41
+msgid "Reopen"
+msgstr ""
+
+#: src/window.py:62
+msgid "No Results Found"
+msgstr ""
+
+#: src/window.py:133
+msgid "Nobody Owes You"
+msgstr ""
+
+#: src/window.py:134
+msgid "Add items and money you have lent to someone"
+msgstr ""
+
+#: src/window.py:137
+msgid "You Owe Nothing"
+msgstr ""
+
+#: src/window.py:138
+msgid "Add items and money you have borrowed"
+msgstr ""
+
+#: src/window.py:142
+msgid "No History Yet"
+msgstr ""
+
+#: src/window.py:143
+msgid "Entries appear here once they are settled"
+msgstr ""
+
+#: src/window.py:181
+msgid "I Owe"
+msgstr ""
+
+#: src/window.py:187
+msgid "_History"
+msgstr ""
+
+#: src/window.py:190
+msgid "_Import…"
+msgstr ""
+
+#: src/window.py:191
+msgid "_Export…"
+msgstr ""
+
+#: src/window.py:194
+msgid "_Preferences"
+msgstr ""
+
+#: src/window.py:195
+msgid "_About Owed"
+msgstr ""
+
+#: src/window.py:215
+msgid "Main Menu"
+msgstr ""
+
+#: src/window.py:219
+msgid "Search"
+msgstr ""
+
+#: src/window.py:224
+msgid "Search people and items"
+msgstr ""
+
+#: src/window.py:272
+msgid "Overdue"
+msgstr ""
+
+#: src/window.py:274
+msgid "Upcoming"
+msgstr ""
+
+#: src/window.py:276
+msgid "No Date"
+msgstr ""
+
+#: src/window.py:283
+msgid "They Owed Me"
+msgstr ""
+
+#: src/window.py:285
+msgid "I Owed"
+msgstr ""
+
+#. Translators: %s is a sum of money
+#: src/window.py:297
+#, python-format
+msgid "Total: %s"
+msgstr ""
+
+#: src/window.py:331
+msgid "Entry deleted"
+msgstr ""
+
+#: src/window.py:339
+msgid "Moved to history"
+msgstr ""
+
+#: src/window.py:339
+msgid "Entry reopened"
+msgstr ""
+
+#: src/window.py:344
+msgid "_Undo"
+msgstr ""
+
+#: src/window.py:363
+msgid "Backup Files"
+msgstr ""
+
+#: src/window.py:372
+msgid "There is nothing to export yet"
+msgstr ""
+
+#: src/window.py:391
+#, python-format
+msgid "%d entry exported"
+msgid_plural "%d entries exported"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/window.py:395
+msgid "Export Entries"
+msgstr ""
+
+#: src/window.py:414
+msgid "This is not a valid Owed backup"
+msgstr ""
+
+#: src/window.py:419
+msgid "Import Entries"
+msgstr ""
+
+#: src/window.py:441
+msgid "The backup is empty"
+msgstr ""
+
+#: src/window.py:445
+msgid "Import Entries?"
+msgstr ""
+
+#: src/window.py:447
+#, python-format
+msgid ""
+"The backup has %(total)d entries, %(new)d of them new. Add the new ones to "
+"your list, or replace everything you have with the backup?"
+msgstr ""
+
+#: src/window.py:455
+msgid "_Replace All"
+msgstr ""
+
+#: src/window.py:456
+msgid "_Add New"
+msgstr ""
+
+#: src/window.py:479
+#, python-format
+msgid "%d entry imported"
+msgid_plural "%d entries imported"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/window.py:490
+msgid "History"
+msgstr ""

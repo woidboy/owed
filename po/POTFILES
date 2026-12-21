@@ -1,0 +1,9 @@
+data/owed.desktop.in.in
+data/owed.metainfo.xml.in.in
+src/application.py
+src/background.py
+src/backup.py
+src/entry_dialog.py
+src/preferences.py
+src/texts.py
+src/window.py

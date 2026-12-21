@@ -1,0 +1,21 @@
+id: io.github.woidboy.Owed
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: owed
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # No file system access: export and import go through the file chooser
+  # portal, notifications and starting at login through their portals.
+
+modules:
+  - name: owed
+    buildsystem: meson
+    run-tests: true
+    sources:
+      - type: dir
+        path: ../..

@@ -1,0 +1,25 @@
+#!@PYTHON@
+import gettext
+import locale
+import signal
+import sys
+
+sys.path.insert(1, "@PKGDATADIR@")
+signal.signal(signal.SIGINT, signal.SIG_DFL)
+
+try:
+    locale.setlocale(locale.LC_ALL, "")
+except locale.Error:
+    pass  # the locale is not installed; continue with the default
+gettext.bindtextdomain("owed", "@LOCALEDIR@")
+gettext.textdomain("owed")
+
+import gi  # noqa: E402
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+
+from owed.application import Application  # noqa: E402
+
+app = Application("@APP_ID@", "@VERSION@", "@BINDIR@/owed")
+sys.exit(app.run(sys.argv))

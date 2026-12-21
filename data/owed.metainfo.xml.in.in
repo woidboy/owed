@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@APP_ID@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Owed</name>
+  <summary>Keep track of what you lend and borrow</summary>
+  <developer id="io.github.woidboy">
+    <name translate="no">woidboy</name>
+  </developer>
+  <description>
+    <p>Owed remembers the items and money you have lent to others or borrowed from them, and reminds you when something has not been given back.</p>
+    <ul>
+      <li>Track both items and money, in several currencies</li>
+      <li>Set a date and get a notification</li>
+      <li>Look up what was settled in the history</li>
+      <li>Export everything to a file and import it again</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/woidboy/owed</url>
+  <launchable type="desktop-id">@APP_ID@.desktop</launchable>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">320</display_length>
+  </requires>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.5" date="2026-12-20">
+      <description translate="no">
+        <p>The boomerang in the icon is turned, with a yellow euro sign.</p>
+      </description>
+    </release>
+    <release version="0.2.4" date="2026-12-20">
+      <description translate="no">
+        <p>New icon: a boomerang with white bands and a euro sign.</p>
+      </description>
+    </release>
+    <release version="0.2.3" date="2026-12-19">
+      <description translate="no">
+        <p>The boomerang in the icon is now made of wood.</p>
+      </description>
+    </release>
+    <release version="0.2.2" date="2026-12-19">
+      <description translate="no">
+        <p>Redrawn icon in the GNOME style.</p>
+      </description>
+    </release>
+    <release version="0.2.1" date="2026-12-19">
+      <description translate="no">
+        <p>New icon, and a missing icon on the empty page was fixed.</p>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-12-19">
+      <description translate="no">
+        <p>Export and import of all entries.</p>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-12-19">
+      <description translate="no">
+        <p>First version.</p>
+      </description>
+    </release>
+  </releases>
+</component>

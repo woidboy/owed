@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Owed
+Comment=Keep track of what you lend and borrow
+# Translators: search terms, keep the final semicolon
+Keywords=debt;loan;lend;borrow;money;reminder;
+Exec=owed
+Icon=@APP_ID@
+Terminal=false
+Categories=GNOME;GTK;Utility;
+StartupNotify=true
+DBusActivatable=true
+X-GNOME-UsesNotifications=true
+X-Purism-FormFactor=Workstation;Mobile;

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="@APP_ID@" path="@APP_PATH@">
+    <key name="background" type="b">
+      <default>true</default>
+      <summary>Keep running for reminders when the window is closed</summary>
+    </key>
+    <key name="autostart-requested" type="b">
+      <default>false</default>
+      <summary>Whether the app registered itself to start at login</summary>
+    </key>
+    <key name="reminder-hour" type="i">
+      <range min="0" max="23"/>
+      <default>9</default>
+      <summary>Hour of the day at which reminders are sent</summary>
+    </key>
+    <key name="repeat-days" type="i">
+      <range min="0" max="365"/>
+      <default>7</default>
+      <summary>Days between reminders once overdue, 0 for never</summary>
+    </key>
+    <key name="currency" type="s">
+      <default>''</default>
+      <summary>Last used currency, empty for the one of the locale</summary>
+    </key>
+    <key name="window-width" type="i">
+      <default>400</default>
+    </key>
+    <key name="window-height" type="i">
+      <default>680</default>
+    </key>
+  </schema>
+</schemalist>
