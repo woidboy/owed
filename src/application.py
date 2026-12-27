@@ -50,6 +50,9 @@ class Application(Adw.Application):
 
         self._update_background()
         self._check_reminders()
+        self._update_installed = False
+        background.watch_updates(self._on_update_installed)
+        self.connect("window-removed", self._on_window_removed)
         GLib.timeout_add_seconds(CHECK_INTERVAL, self._on_timer)
 
     def do_activate(self):
@@ -146,6 +149,28 @@ class Application(Adw.Application):
         # Register for login once, when the first reminder is created
         if wanted and not self.settings.get_boolean("autostart-requested"):
             self._set_autostart(True)
+
+    def _on_update_installed(self):
+        self._update_installed = True
+        self._restart_if_idle()
+
+    def _on_window_removed(self, _app, _window):
+        GLib.idle_add(self._restart_if_idle)
+
+    def _restart_if_idle(self):
+        """Switch to the new version, but not while a window is open. Only
+        needed while running in the background: otherwise the app ends when
+        its window is closed, and the next start is the new version."""
+        if not (self._update_installed and self._holding):
+            return GLib.SOURCE_REMOVE
+        if any(isinstance(w, Window) for w in self.get_windows()):
+            return GLib.SOURCE_REMOVE
+        if background.start_latest_version(Path(self._command).name):
+            self._update_installed = False
+            self.release()
+            self._holding = False
+            self.quit()
+        return GLib.SOURCE_REMOVE
 
     def _on_background(self, *_args):
         self._update_background()

@@ -97,3 +97,66 @@ def _request_portal(command, enabled, callback):
         None,
         on_called,
     )
+
+
+# Updates
+
+FLATPAK_PORTAL = "org.freedesktop.portal.Flatpak"
+FLATPAK_PATH = "/org/freedesktop/portal/Flatpak"
+SPAWN_LATEST_VERSION = 2
+# Time for this process to end and give up its name on the bus before the
+# new version starts; otherwise the new one would hand over to the old one.
+RESTART_DELAY = 3
+
+
+def watch_updates(callback):
+    """Call callback() once a newer version of the Flatpak is installed.
+    A running process keeps the files it started with, so without this an
+    app that stays in the background would run the old version until the
+    next login."""
+    if not in_flatpak():
+        return
+    bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+    bus.signal_subscribe(
+        FLATPAK_PORTAL,
+        "org.freedesktop.portal.Flatpak.UpdateMonitor",
+        "UpdateAvailable",
+        None,  # subscribed before the monitor exists, so nothing is missed
+        None,
+        Gio.DBusSignalFlags.NONE,
+        lambda *_args: callback(),
+    )
+
+    def on_created(source, result):
+        try:
+            source.call_finish(result)
+        except GLib.Error as error:
+            log.warning("Cannot watch for updates: %s", error.message)
+
+    bus.call(
+        FLATPAK_PORTAL, FLATPAK_PATH, "org.freedesktop.portal.Flatpak",
+        "CreateUpdateMonitor", GLib.Variant("(a{sv})", ({},)),
+        GLib.VariantType("(o)"), Gio.DBusCallFlags.NONE, -1, None, on_created,
+    )
+
+
+def start_latest_version(command):
+    """Start the newest installed version of the app in the background, a
+    few seconds from now. Returns whether that worked; the caller then has
+    to quit."""
+    script = f"sleep {RESTART_DELAY}; exec {command} --gapplication-service"
+    try:
+        Gio.bus_get_sync(Gio.BusType.SESSION).call_sync(
+            FLATPAK_PORTAL, FLATPAK_PATH, "org.freedesktop.portal.Flatpak",
+            "Spawn",
+            GLib.Variant("(ayaaya{uh}a{ss}ua{sv})", (
+                b"/\0",
+                [b"/bin/sh\0", b"-c\0", script.encode() + b"\0"],
+                {}, {}, SPAWN_LATEST_VERSION, {},
+            )),
+            GLib.VariantType("(u)"), Gio.DBusCallFlags.NONE, -1, None,
+        )
+    except GLib.Error as error:
+        log.warning("Cannot start the new version: %s", error.message)
+        return False
+    return True

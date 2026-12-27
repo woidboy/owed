@@ -41,6 +41,8 @@ Needs Python 3.9+, PyGObject, libadwaita 1.5+, Meson and gettext.
 - For reminders to arrive with the window closed, the app keeps running and
   starts at login, but only while some entry has a reminder. This can be
   switched off in the preferences.
+- After an update, the copy running in the background switches to the new
+  version by itself, or once its window is closed if one is open.
 - The app does not wake a sleeping phone. A reminder that came due during
   sleep is sent within a minute of use after waking up.
 
