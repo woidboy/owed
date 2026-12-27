@@ -43,6 +43,7 @@ class EntryDialog(Adw.Dialog):
     def __init__(self, entry, people, direction, currency):
         super().__init__(content_width=420, content_height=640)
         self._is_new = entry is None
+        self._default_currency = currency
         self._entry = entry or Entry(
             direction=direction, kind=ITEM, person="", currency=currency,
             remind_days=0,
@@ -121,7 +122,8 @@ class EntryDialog(Adw.Dialog):
             )
         self._amount.connect("changed", self._update)
         self._amount.connect("entry-activated", self._on_save)
-        currency = self._entry.currency
+        # Items have no currency; offer the usual one if it becomes money
+        currency = self._entry.currency or self._default_currency
         self._currency = Gtk.DropDown(
             model=Gtk.StringList.new(money.CURRENCIES),
             selected=money.CURRENCIES.index(currency),

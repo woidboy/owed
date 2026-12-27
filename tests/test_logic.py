@@ -172,6 +172,33 @@ class Backup(unittest.TestCase):
         self.assertEqual(store.all_entries(), stored)
 
 
+class Form(unittest.TestCase):
+    """Opening the form for every kind of entry (needs a display)."""
+
+    def test_open_for_edit(self):
+        try:
+            import gi
+            gi.require_version("Gtk", "4.0")
+            gi.require_version("Adw", "1")
+            from gi.repository import Gdk, Gtk
+            if not Gtk.init_check() or Gdk.Display.get_default() is None:
+                raise ImportError
+        except (ImportError, ValueError):
+            self.skipTest("no display")
+        # Importing libadwaita starts it, which needs the display
+        from gi.repository import Adw  # noqa: F401
+        from owed.entry_dialog import EntryDialog
+        for kind in (ITEM, MONEY):
+            for direction in (LENT, BORROWED):
+                for due in (None, DUE):
+                    item = entry(kind=kind, direction=direction, due_on=due,
+                                 remind_days=0 if due else None, id=1)
+                    if kind == MONEY:
+                        item.amount, item.currency = 500, "NOK"
+                    with self.subTest(kind=kind, direction=direction, due=due):
+                        EntryDialog(item, ["Ada"], direction, "EUR")
+
+
 class Texts(unittest.TestCase):
     def test_due(self):
         for offset, expected in [
