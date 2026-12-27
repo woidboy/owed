@@ -8,11 +8,14 @@ libadwaita; it adapts to the desktop as well.
 
 ### Flatpak (recommended)
 
-Every push to GitHub builds a bundle for phones (aarch64): open the run under
-*Actions* and download `owed-aarch64.flatpak` from its *Artifacts*. Unzip it
-and install it with
+Download `owed-<version>-aarch64.flatpak` for phones from the
+[Releases](https://github.com/woidboy/owed/releases) page and install it with
 
-    flatpak install --user owed-aarch64.flatpak
+    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak install --user owed-0.1.0-aarch64.flatpak
+
+Every push also builds a bundle: open the run under *Actions* and download
+`owed-aarch64.flatpak` from its *Artifacts*.
 
 To build it yourself, on the phone or a PC:
 
@@ -64,6 +67,19 @@ are not encrypted. Preferences are not part of the file.
 
 The data is in `owed/owed.db` below `~/.local/share`, or below
 `~/.var/app/io.github.woidboy.Owed/data` for the Flatpak.
+
+## Making a release
+
+1. Set the new version in `meson.build` and add a `<release>` with its notes
+   at the top of `data/owed.metainfo.xml.in.in`. Commit and push.
+2. Tag the commit and push the tag:
+
+       git tag -a v0.1.0 -m "Owed 0.1.0"
+       git push origin v0.1.0
+
+The workflow builds the Flatpak, checks that the tag matches the version in
+`meson.build`, and publishes a release with the bundle and the notes from the
+metainfo file.
 
 ## Before publishing
 

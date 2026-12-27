@@ -29,54 +29,16 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="0.2.8" date="2026-12-27">
-      <description translate="no">
-        <p>Items can be opened again to change or delete them.</p>
-      </description>
-    </release>
-    <release version="0.2.7" date="2026-12-27">
-      <description translate="no">
-        <p>The icon now has the slender, gently bent shape of a real boomerang.</p>
-      </description>
-    </release>
-    <release version="0.2.6" date="2026-12-27">
-      <description translate="no">
-        <p>Redrawn icon: a symmetric right-angled boomerang with the euro sign centred.</p>
-      </description>
-    </release>
-    <release version="0.2.5" date="2026-12-20">
-      <description translate="no">
-        <p>The boomerang in the icon is turned, with a yellow euro sign.</p>
-      </description>
-    </release>
-    <release version="0.2.4" date="2026-12-20">
-      <description translate="no">
-        <p>New icon: a boomerang with white bands and a euro sign.</p>
-      </description>
-    </release>
-    <release version="0.2.3" date="2026-12-19">
-      <description translate="no">
-        <p>The boomerang in the icon is now made of wood.</p>
-      </description>
-    </release>
-    <release version="0.2.2" date="2026-12-19">
-      <description translate="no">
-        <p>Redrawn icon in the GNOME style.</p>
-      </description>
-    </release>
-    <release version="0.2.1" date="2026-12-19">
-      <description translate="no">
-        <p>New icon, and a missing icon on the empty page was fixed.</p>
-      </description>
-    </release>
-    <release version="0.2.0" date="2026-12-19">
-      <description translate="no">
-        <p>Export and import of all entries.</p>
-      </description>
-    </release>
-    <release version="0.1.0" date="2026-12-19">
-      <description translate="no">
-        <p>First version.</p>
+    <release version="0.1.0" date="2026-12-27">
+      <description>
+        <p>First release.</p>
+        <ul>
+          <li>Track items and money that others owe you and that you owe</li>
+          <li>Due dates with reminder notifications, also when the app is closed</li>
+          <li>Search, and a history of settled entries</li>
+          <li>Export all entries to a file and import them again</li>
+          <li>Adapts to phones and desktops</li>
+        </ul>
       </description>
     </release>
   </releases>
