@@ -29,6 +29,14 @@
   </requires>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.1" date="2026-12-28">
+      <description>
+        <ul>
+          <li>After an update, the copy running in the background for reminders switches to the new version by itself</li>
+          <li>Cleaner app icon</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-27">
       <description>
         <p>First release.</p>
