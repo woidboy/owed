@@ -15,7 +15,7 @@ jobs:
       options: --privileged
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: owed-aarch64.flatpak
@@ -27,7 +27,7 @@ jobs:
     name: Logic tests
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y python3-gi
       - run: /usr/bin/python3 tests/test_logic.py
 
@@ -41,7 +41,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check that the tag matches the app's version
         run: |
@@ -56,7 +56,7 @@ jobs:
             "${GITHUB_REF_NAME#v}" > notes.md
           cat notes.md
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: bundles
           merge-multiple: true
@@ -66,7 +66,7 @@ jobs:
           ls -lR bundles
           mv bundles/owed-aarch64.flatpak "owed-${GITHUB_REF_NAME#v}-aarch64.flatpak"
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Owed ${{ github.ref_name }}
           body_path: notes.md
